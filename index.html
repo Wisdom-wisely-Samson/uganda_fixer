@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uganda Fixer — Production Service in the Pearl of Africa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1B12;
+    --forest:#16291C;
+    --forest-2:#1F3D2B;
+    --paper:#F5F1E6;
+    --paper-dim:#E9E2D0;
+    --ochre:#C75D2C;
+    --ochre-bright:#E07A3F;
+    --gold:#D9A441;
+    --sage:#8FA68E;
+    --line: rgba(245,241,230,0.14);
+    --display: 'Fraunces', serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1200px; margin:0 auto; padding:0 32px;}
+  ::selection{background:var(--ochre); color:var(--paper);}
+  html{-webkit-text-size-adjust:100%;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- SLATE NAV ---------- */
+  .slate{
+    position:sticky; top:0; z-index:100;
+    background:var(--ink);
+    border-bottom:1px solid var(--line);
+  }
+  .slate-strip{
+    display:flex; align-items:center; gap:0;
+    border-bottom:1px solid var(--line);
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.08em;
+    color:var(--sage);
+    overflow:hidden;
+  }
+  .slate-strip .wrap{display:flex; width:100%; padding:0 32px;}
+  .slate-field{
+    padding:7px 18px;
+    border-right:1px solid var(--line);
+    white-space:nowrap;
+  }
+  .slate-field b{color:var(--gold); font-weight:600;}
+  .slate-field.grow{flex:1; text-align:right; border-right:none; color:var(--ochre-bright);}
+  .slate-nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 0;
+  }
+  .slate-logo{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:21px;
+    color:var(--paper);
+    letter-spacing:-0.01em;
+    display:flex; align-items:center; gap:10px;
+  }
+  .slate-logo .dot{width:9px; height:9px; border-radius:50%; background:var(--ochre); display:inline-block;}
+  .slate-links{display:flex; gap:34px; font-size:14px; font-weight:500;}
+  .slate-links a{color:var(--paper-dim); transition:color .2s;}
+  .slate-links a:hover{color:var(--gold);}
+  .slate-cta{
+    font-family:var(--mono); font-size:12px; font-weight:500;
+    color:var(--ink); background:var(--gold);
+    padding:10px 18px; border-radius:2px;
+    letter-spacing:0.04em;
+    transition:background .2s, transform .2s;
+  }
+  .slate-cta:hover{background:var(--ochre-bright); transform:translateY(-1px);}
+  .menu-toggle{
+    display:none; background:none; border:none; color:var(--paper);
+    cursor:pointer; padding:8px; margin:-8px; z-index:20;
+  }
+  .menu-toggle svg{width:24px; height:24px; stroke:var(--paper); fill:none; stroke-width:1.6;}
+  .mobile-menu{
+    display:none;
+    max-height:0; overflow:hidden;
+    background:var(--ink); border-top:1px solid var(--line);
+    transition:max-height .3s ease;
+  }
+  .mobile-menu.open{max-height:420px;}
+  .mobile-menu .wrap{display:flex; flex-direction:column; padding:8px 24px 28px;}
+  .mobile-menu a{
+    padding:14px 0; font-size:16px; font-weight:500; color:var(--paper-dim);
+    border-bottom:1px solid var(--line);
+  }
+  .mobile-menu a:last-child{border-bottom:none;}
+  .mobile-menu .slate-cta{margin-top:18px; text-align:center;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:radial-gradient(ellipse 120% 80% at 70% -10%, #2A4A33 0%, var(--forest) 45%, var(--ink) 100%);
+    color:var(--paper);
+    padding:110px 0 130px;
+    overflow:hidden;
+  }
+  .contours{
+    position:absolute; inset:0; z-index:0; opacity:.5;
+    pointer-events:none;
+  }
+  .hero .wrap{position:relative; z-index:1;}
+  .hero-eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.16em; text-transform:uppercase;
+    color:var(--gold); display:flex; align-items:center; gap:10px; margin-bottom:28px;
+  }
+  .hero-eyebrow::before{content:''; width:28px; height:1px; background:var(--ochre-bright);}
+  h1.hero-title{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(42px, 6.4vw, 84px);
+    line-height:0.98;
+    letter-spacing:-0.02em;
+    max-width:960px;
+  }
+  h1.hero-title em{font-style:italic; font-weight:500; color:var(--ochre-bright);}
+  .hero-sub{
+    margin-top:28px;
+    font-size:18px;
+    max-width:560px;
+    color:var(--paper-dim);
+  }
+  .hero-actions{display:flex; gap:16px; margin-top:44px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--body); font-weight:600; font-size:14.5px;
+    padding:15px 28px; border-radius:3px;
+    display:inline-flex; align-items:center; gap:10px;
+    transition:transform .2s, background .2s, color .2s, border-color .2s;
+  }
+  .btn-primary{background:var(--ochre); color:var(--paper);}
+  .btn-primary:hover{background:var(--ochre-bright); transform:translateY(-2px);}
+  .btn-ghost{border:1px solid var(--line); color:var(--paper);}
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold);}
+
+  
+  /* ---------- STAT BAND ---------- */
+  .statband{
+    background:var(--ink); color:var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  .statband .wrap{
+    display:grid; grid-template-columns:repeat(3,1fr);
+  }
+  .stat{
+    padding:38px 30px;
+    border-right:1px solid var(--line);
+  }
+  .stat:last-child{border-right:none;}
+  .stat .num{
+    font-family:var(--display); font-weight:600; font-size:44px; color:var(--gold);
+    display:flex; align-items:baseline; gap:3px;
+  }
+  .stat .num span{font-family:var(--mono); font-size:20px; color:var(--ochre-bright);}
+  .stat .label{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--sage); margin-top:8px;
+  }
+
+  /* ---------- SECTION GENERAL ---------- */
+  section{padding:108px 0;}
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.16em; text-transform:uppercase;
+    color:var(--ochre); display:flex; align-items:center; gap:10px; margin-bottom:18px;
+  }
+  .eyebrow::before{content:''; width:28px; height:1px; background:var(--ochre);}
+  h2.h-title{
+    font-family:var(--display); font-weight:600; font-size:clamp(30px,3.6vw,48px);
+    letter-spacing:-0.015em; max-width:680px; line-height:1.08;
+  }
+  .section-sub{max-width:560px; color:#5b5446; font-size:16.5px; margin-top:18px;}
+
+  /* ---------- SERVICES ---------- */
+  .services{background:var(--paper);}
+  .svc-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--ink); margin-top:56px; border:1px solid var(--ink);
+  }
+  .svc-card{
+    background:var(--paper); padding:38px 32px; min-height:200px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    transition:background .25s;
+    position:relative;
+  }
+  .svc-card:hover{background:var(--paper-dim);}
+  .svc-num{font-family:var(--mono); font-size:12px; color:var(--ochre);}
+  .svc-title{font-family:var(--display); font-weight:600; font-size:22px; margin-top:30px; max-width:220px;}
+  .svc-icon{
+    position:absolute; top:34px; right:30px; width:34px; height:34px;
+    stroke:var(--forest-2); fill:none; stroke-width:1.4;
+  }
+
+  /* ---------- PROCESS ---------- */
+  .process{background:var(--forest); color:var(--paper);}
+  .process .eyebrow, .process .eyebrow::before{color:var(--gold); background:var(--gold);}
+  .process h2.h-title{color:var(--paper);}
+  .process .section-sub{color:var(--sage);}
+  .proc-row{
+    margin-top:60px;
+    display:grid; grid-template-columns:repeat(4,1fr);
+    position:relative;
+  }
+  .proc-row::before{
+    content:''; position:absolute; top:19px; left:0; right:0; height:1px;
+    background:var(--line);
+  }
+  .proc-step{padding-right:24px; position:relative;}
+  .proc-step .pn{
+    width:38px; height:38px; border-radius:50%;
+    background:var(--ink); border:1px solid var(--ochre-bright);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono); font-size:13px; color:var(--ochre-bright);
+    position:relative; z-index:1; margin-bottom:24px;
+  }
+  .proc-step .pt{font-family:var(--display); font-weight:600; font-size:21px;}
+  .proc-step .pd{font-size:14.5px; color:var(--sage); margin-top:10px; max-width:220px;}
+
+  /* ---------- WORK / FEATURED ---------- */
+  .work{background:var(--paper);}
+  .work-grid{
+    margin-top:56px; display:grid; grid-template-columns:repeat(2,1fr); gap:2px;
+    background:var(--ink); border:1px solid var(--ink);
+  }
+  .work-card{
+    background:var(--ink); color:var(--paper); padding:34px;
+    min-height:170px; display:flex; flex-direction:column; justify-content:space-between;
+    position:relative; overflow:hidden;
+  }
+  .work-card::after{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(135deg, rgba(199,93,44,0.18), transparent 60%);
+    opacity:0; transition:opacity .3s;
+  }
+  .work-card:hover::after{opacity:1;}
+  .work-client{font-family:var(--mono); font-size:11px; letter-spacing:0.08em; color:var(--gold); text-transform:uppercase;}
+  .work-title{font-family:var(--display); font-weight:500; font-size:20px; margin-top:14px; max-width:380px;}
+  .work-detail{font-size:13.5px; color:var(--sage); margin-top:14px;}
+
+  /* ---------- BRANDS MARQUEE ---------- */
+  .brands{background:var(--paper-dim); padding:48px 0; overflow:hidden; border-top:1px solid #ddd3ba; border-bottom:1px solid #ddd3ba;}
+  .brands-label{font-family:var(--mono); font-size:11.5px; letter-spacing:0.1em; text-transform:uppercase; color:#8a8268; text-align:center; margin-bottom:26px;}
+  .marquee{display:flex; width:max-content; gap:64px; animation:scroll 32s linear infinite;}
+  .marquee span{
+    font-family:var(--display); font-size:24px; font-weight:600; color:#3a3527; white-space:nowrap; opacity:.7;
+  }
+  @keyframes scroll{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+
+  /* ---------- GLOBAL NETWORK ---------- */
+  .network{background:var(--ink); color:var(--paper);}
+  .network .eyebrow{color:var(--gold);} .network .eyebrow::before{background:var(--gold);}
+  .net-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:64px; margin-top:56px; align-items:center;}
+  .net-copy p{color:var(--paper-dim); font-size:16px; margin-top:18px; max-width:480px;}
+  .net-stats{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line);}
+  .net-stat{background:var(--ink); padding:34px; }
+  .net-stat .num{font-family:var(--display); font-weight:600; font-size:38px; color:var(--ochre-bright);}
+  .net-stat .label{font-family:var(--mono); font-size:11px; color:var(--sage); text-transform:uppercase; letter-spacing:0.06em; margin-top:8px;}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testi{background:var(--paper); overflow:hidden;}
+  .testi-viewport{
+    margin-top:56px; position:relative; width:100vw; left:50%; transform:translateX(-50%);
+    -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+    mask-image:linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+  }
+  .testi-track{
+    display:flex; gap:24px; width:max-content;
+    animation:testi-scroll 42s linear infinite;
+  }
+  .testi-viewport:hover .testi-track{animation-play-state:paused;}
+  @keyframes testi-scroll{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+  .testi-card{
+    border:1px solid #ddd3ba; padding:32px 28px; background:var(--paper);
+    display:flex; flex-direction:column; justify-content:space-between;
+    min-height:210px; width:380px; flex:0 0 auto;
+    transition:border-color .2s, transform .2s;
+  }
+  .testi-card:hover{border-color:var(--ochre); transform:translateY(-4px);}
+  .testi-quote{font-family:var(--display); font-style:italic; font-size:18px; line-height:1.4; color:#2b271d;}
+  .testi-who{margin-top:22px; font-family:var(--mono); font-size:12px; color:var(--ochre); display:flex; flex-direction:column; gap:3px;}
+  .testi-who b{color:var(--ink); font-family:var(--body); font-weight:600; font-size:13.5px;}
+
+  /* ---------- CTA ---------- */
+  .cta{
+    background:radial-gradient(ellipse 120% 100% at 30% 0%, #2A4A33, var(--ink) 70%);
+    color:var(--paper); text-align:left; padding:120px 0;
+  }
+  .cta-flex{display:flex; align-items:flex-end; justify-content:space-between; gap:40px; flex-wrap:wrap;}
+  .cta h2{font-family:var(--display); font-weight:600; font-size:clamp(34px,4.6vw,58px); max-width:620px; line-height:1.05;}
+  .cta-actions{display:flex; flex-direction:column; gap:14px; align-items:flex-start;}
+  .cta-email{font-family:var(--mono); font-size:15px; color:var(--gold);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink); color:var(--sage); padding:48px 0 30px; font-size:13.5px;}
+  .foot-flex{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px; border-top:1px solid var(--line); padding-top:28px; margin-top:36px;}
+  .foot-links{display:flex; gap:24px;}
+  .foot-links a:hover{color:var(--gold);}
+  .foot-top{display:flex; justify-content:space-between; flex-wrap:wrap; gap:24px;}
+  .foot-logo{font-family:var(--display); font-size:20px; color:var(--paper); font-weight:600;}
+  .foot-social{display:flex; gap:10px; flex-wrap:wrap;}
+  .foot-social a{
+    width:38px; height:38px; border-radius:50%;
+    border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--sage);
+    transition:background .2s, border-color .2s, color .2s, transform .2s;
+  }
+  .foot-social a svg{width:17px; height:17px; stroke:currentColor; fill:none; stroke-width:1.8;}
+  .foot-social a:hover{
+    background:var(--ochre); border-color:var(--ochre); color:var(--paper); transform:translateY(-2px);
+  }
+  .foot-social a.fill-icon svg{fill:currentColor; stroke:none;}
+
+  @media (max-width: 920px){
+    .wrap{padding:0 24px;}
+    .slate-strip{display:none;}
+    .slate-links{display:none;}
+    .slate-nav > .slate-cta{display:none;}
+    .menu-toggle{display:flex; align-items:center; justify-content:center;}
+    .mobile-menu{display:block;}
+    section{padding:72px 0;}
+    .hero{padding:64px 0 80px;}
+    .statband .wrap{grid-template-columns:1fr 1fr;}
+    .stat{border-right:1px solid var(--line);}
+    .stat:nth-child(2){border-right:none;}
+    .stat:nth-child(3){border-right:none; grid-column:1 / -1; border-top:1px solid var(--line);}
+    .svc-grid{grid-template-columns:repeat(2,1fr);}
+    .work-grid{grid-template-columns:1fr;}
+    .proc-row{grid-template-columns:1fr 1fr; row-gap:40px; column-gap:24px;}
+    .proc-row::before{display:none;}
+    .net-grid{grid-template-columns:1fr; gap:44px;}
+    .net-stats{grid-template-columns:1fr 1fr;}
+    .testi-card{width:320px;}
+    .cta-flex{flex-direction:column; align-items:flex-start; gap:32px;}
+  }
+
+  @media (max-width: 600px){
+    .wrap{padding:0 20px;}
+    section{padding:56px 0;}
+    .slate-nav{padding:14px 0;}
+    .slate-logo{font-size:17px;}
+    .hero{padding:48px 0 64px;}
+    .hero-eyebrow{font-size:11px; margin-bottom:20px;}
+    h1.hero-title{font-size:clamp(32px,9vw,42px); line-height:1.04;}
+    .hero-sub{font-size:16px; margin-top:20px;}
+    .hero-actions{margin-top:32px; flex-direction:column; align-items:stretch;}
+    .btn{justify-content:center;}
+    .statband .wrap{grid-template-columns:1fr;}
+    .stat{border-right:none !important; border-bottom:1px solid var(--line);}
+    .stat:nth-child(3){border-top:none;}
+    .stat:last-child{border-bottom:none;}
+    .stat .num{font-size:36px;}
+    h2.h-title{font-size:clamp(26px,7vw,34px);}
+    .section-sub{font-size:15.5px;}
+    .svc-grid{grid-template-columns:1fr;}
+    .svc-card{padding:30px 24px; min-height:auto;}
+    .svc-icon{top:28px; right:24px; width:28px; height:28px;}
+    .svc-title{font-size:20px; margin-top:24px; max-width:none;}
+    .proc-row{grid-template-columns:1fr; row-gap:32px;}
+    .work-card{padding:28px 24px;}
+    .net-stats{grid-template-columns:1fr 1fr; gap:1px;}
+    .net-stat{padding:24px 18px;}
+    .net-stat .num{font-size:30px;}
+    .testi-card{min-height:auto; padding:26px 22px; width:280px;}
+    .testi-track{animation-duration:30s;}
+    .cta{padding:72px 0;}
+    .cta h2{font-size:clamp(28px,8vw,38px);}
+    .cta-actions{width:100%;}
+    .cta-actions .btn{width:100%; justify-content:center;}
+    .brands{padding:34px 0;}
+    .marquee span{font-size:19px;}
+    .foot-top{flex-direction:column; align-items:flex-start; gap:14px;}
+    .foot-social a{width:36px; height:36px;}
+    .foot-flex{flex-direction:column; align-items:flex-start; gap:14px;}
+    .foot-links{flex-wrap:wrap; gap:16px 20px;}
+  }
+
+  @media (max-width: 400px){
+    .net-stats{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- SLATE NAV -->
+  <header class="slate">
+    <div class="slate-strip">
+      <div class="wrap" style="padding:0;">
+        <div class="slate-field"><b>SCENE</b> &nbsp;Uganda</div>
+        <div class="slate-field"><b>LOCATION</b> &nbsp;Kampala · 0°19'N</div>
+        <div class="slate-field"><b>CREW</b> &nbsp;Local + Global</div>
+        <div class="slate-field grow">● ON CALL</div>
+      </div>
+    </div>
+    <nav class="wrap slate-nav">
+      <a href="#top" class="slate-logo"><span class="dot"></span>UGANDA FIXER</a>
+      <div class="slate-links">
+        <a href="#services">Services</a>
+        <a href="#process">How it works</a>
+        <a href="#work">Our work</a>
+        <a href="#network">Network</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="#contact" class="slate-cta">START A PRODUCTION →</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg id="menuIcon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="wrap">
+        <a href="#services">Services</a>
+        <a href="#process">How it works</a>
+        <a href="#work">Our work</a>
+        <a href="#network">Network</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="slate-cta">START A PRODUCTION →</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <svg class="contours" viewBox="0 0 1200 700" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#D9A441" stroke-width="1">
+        <path d="M-50,620 C200,560 350,640 600,580 C850,520 1000,600 1250,560" opacity="0.18"/>
+        <path d="M-50,660 C220,600 380,680 620,620 C860,560 1020,640 1250,600" opacity="0.14"/>
+        <path d="M-50,700 C240,640 400,720 640,660 C880,600 1040,680 1250,640" opacity="0.10"/>
+      </g>
+      <g fill="none" stroke="#C75D2C" stroke-width="1">
+        <path d="M700,-20 C760,120 680,220 760,320 C840,420 760,520 820,650" opacity="0.12"/>
+      </g>
+    </svg>
+    <div class="wrap">
+      <div class="hero-eyebrow">Production service company — Pearl of Africa</div>
+      <h1 class="hero-title">Your crew lands.<br>We've already <em>scouted the shot.</em></h1>
+      <p class="hero-sub">Uganda Fixer puts international crews on the ground fast — permits secured, locations cleared, contributors briefed — backed by a production network active in 150+ countries.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Plan your shoot →</a>
+        <a href="#services" class="btn btn-ghost">See what we handle</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAT BAND -->
+  <section class="statband" style="padding:0;">
+    <div class="wrap">
+      <div class="stat">
+        <div class="num">156<span>×</span></div>
+        <div class="label">Featured in international film &amp; TV</div>
+      </div>
+      <div class="stat">
+        <div class="num">03</div>
+        <div class="label">UNESCO World Heritage sites</div>
+      </div>
+      <div class="stat">
+        <div class="num">25<span>%</span></div>
+        <div class="label">Production tax rebate available</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="eyebrow">What we handle</div>
+      <h2 class="h-title">Everything between your brief and "rolling."</h2>
+      <p class="section-sub">Commercial, documentary, corporate or unscripted — hire local professionals who carry your project from the first scout to wrap, so your crew can focus on what's in frame.</p>
+
+      <div class="svc-grid">
+        <div class="svc-card">
+          <svg class="svc-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+          <div class="svc-num">01</div>
+          <div class="svc-title">Fixers &amp; local contributors</div>
+        </div>
+        <div class="svc-card">
+          <svg class="svc-icon" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <div class="svc-num">02</div>
+          <div class="svc-title">Fact-checking &amp; research</div>
+        </div>
+        <div class="svc-card">
+          <svg class="svc-icon" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+          <div class="svc-num">03</div>
+          <div class="svc-title">Film permits &amp; local access</div>
+        </div>
+        <div class="svc-card">
+          <svg class="svc-icon" viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <div class="svc-num">04</div>
+          <div class="svc-title">Location management</div>
+        </div>
+        <div class="svc-card">
+          <svg class="svc-icon" viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="11" rx="1"/><path d="M17 9l4-2.5v9L17 13"/></svg>
+          <div class="svc-num">05</div>
+          <div class="svc-title">Filming equipment rental</div>
+        </div>
+        <div class="svc-card">
+          <svg class="svc-icon" viewBox="0 0 24 24"><path d="M3 13l2-7h14l2 7"/><path d="M5 13h14v6H5z"/><circle cx="8" cy="19" r="1.4"/><circle cx="16" cy="19" r="1.4"/></svg>
+          <div class="svc-num">06</div>
+          <div class="svc-title">Logistics, end to end</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <div class="wrap">
+      <div class="eyebrow">How a shoot comes together</div>
+      <h2 class="h-title">Four stages, one point of contact.</h2>
+      <p class="section-sub">No matter the size of the production, every shoot in Uganda moves through the same straightforward path.</p>
+
+      <div class="proc-row">
+        <div class="proc-step">
+          <div class="pn">01</div>
+          <div class="pt">Brief</div>
+          <div class="pd">Tell us what you're making, where, and when. We start mapping it the same day.</div>
+        </div>
+        <div class="proc-step">
+          <div class="pn">02</div>
+          <div class="pt">Needs &amp; budget</div>
+          <div class="pd">We scope crew, gear, and locations against your numbers — no surprises later.</div>
+        </div>
+        <div class="proc-step">
+          <div class="pn">03</div>
+          <div class="pt">Planning &amp; permits</div>
+          <div class="pd">Paperwork, access, and contributors lined up before your flight lands.</div>
+        </div>
+        <div class="proc-step">
+          <div class="pn">04</div>
+          <div class="pt">Shoot</div>
+          <div class="pd">We're on set with you — solving problems in real time, not after the fact.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="work" id="work">
+    <div class="wrap">
+      <div class="eyebrow">Recent productions</div>
+      <h2 class="h-title">On the ground for stories that travel.</h2>
+      <div class="work-grid">
+        <div class="work-card">
+          <div><div class="work-client">BMW</div><div class="work-title">Energy security from second-life EV batteries</div></div>
+          <div class="work-detail">Local production, permits and equipment.</div>
+        </div>
+        <div class="work-card">
+          <div><div class="work-client">Google News Initiative</div><div class="work-title">Next Gen News report</div></div>
+          <div class="work-detail">Equipment rental, field producer, research, interview subjects, permits and logistics.</div>
+        </div>
+        <div class="work-card">
+          <div><div class="work-client">WHO Commission on Social Connection</div><div class="work-title">The Social Connection Series — Maria's story</div></div>
+          <div class="work-detail">Local production, equipment and permits.</div>
+        </div>
+        <div class="work-card">
+          <div><div class="work-client">Cisco / WebSprix</div><div class="work-title">Enriching lives through connectivity</div></div>
+          <div class="work-detail">Local producer, permits, crew and logistics.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANDS MARQUEE -->
+  <div class="brands">
+    <div class="brands-label">Trusted by crews working with</div>
+    <div class="marquee">
+      <span>Netflix</span><span>BBC</span><span>National Geographic</span><span>Discovery</span><span>Google</span><span>Panasonic</span><span>DHL</span><span>Warner Bros.</span><span>Apple</span>
+      <span>Netflix</span><span>BBC</span><span>National Geographic</span><span>Discovery</span><span>Google</span><span>Panasonic</span><span>DHL</span><span>Warner Bros.</span><span>Apple</span>
+    </div>
+  </div>
+
+  <!-- NETWORK -->
+  <section class="network" id="network">
+    <div class="wrap">
+      <div class="eyebrow">Part of a global production network</div>
+      <h2 class="h-title">Local depth, global reach.</h2>
+      <div class="net-grid">
+        <div class="net-copy">
+          <p>Uganda Fixer works inside a wider free-market network of production professionals spanning more than 150 countries. New members are vetted by hand, so when we bring in a contributor, a fact-checker, or a fellow fixer across the border, you're getting someone the network already trusts.</p>
+          <p>Need a second leg in Kenya or Rwanda after your Kampala days wrap? The same network turns multi-country shoots into a single, predictable plan rather than three separate ones.</p>
+          <a href="#contact" class="btn btn-primary" style="margin-top:28px;">Talk to a fixer →</a>
+        </div>
+        <div class="net-stats">
+          <div class="net-stat"><div class="num">6,600+</div><div class="label">Registered clients</div></div>
+          <div class="net-stat"><div class="num">17,800+</div><div class="label">Active members</div></div>
+          <div class="net-stat"><div class="num">150+</div><div class="label">Countries covered</div></div>
+          <div class="net-stat"><div class="num">100%</div><div class="label">Manually vetted</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testi">
+    <div class="wrap">
+      <div class="eyebrow">What crews say</div>
+      <h2 class="h-title">Word travels fast in this industry.</h2>
+      <div class="testi-viewport">
+        <div class="testi-track">
+          <div class="testi-card">
+            <div class="testi-quote">"Having a trusted local contact on the ground turned a stressful shoot into a straightforward one — they anticipated problems before we even saw them."</div>
+            <div class="testi-who"><b>Production Manager</b><span>Documentary crew, UK</span></div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-quote">"We've shot in a dozen countries through this network. Uganda was one of the smoothest — permits, crew, and locations all arrived on schedule."</div>
+            <div class="testi-who"><b>Field Producer</b><span>Commercial agency, Germany</span></div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-quote">"What stood out was the honesty about budget early on. No scope creep, no surprises — just a clear plan we could shoot to."</div>
+            <div class="testi-who"><b>Executive Producer</b><span>Broadcast news, USA</span></div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-quote">"They found us contributors in villages we'd never have reached on our own, and had every permit ready before we touched down."</div>
+            <div class="testi-who"><b>Director</b><span>Independent film, Canada</span></div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-quote">"Fast, honest communication from the first email. Exactly what you want when you're producing remotely."</div>
+            <div class="testi-who"><b>Line Producer</b><span>Streaming series, Netherlands</span></div>
+          </div>
+          <!-- duplicate set for seamless loop -->
+          <div class="testi-card" aria-hidden="true">
+            <div class="testi-quote">"Having a trusted local contact on the ground turned a stressful shoot into a straightforward one — they anticipated problems before we even saw them."</div>
+            <div class="testi-who"><b>Production Manager</b><span>Documentary crew, UK</span></div>
+          </div>
+          <div class="testi-card" aria-hidden="true">
+            <div class="testi-quote">"We've shot in a dozen countries through this network. Uganda was one of the smoothest — permits, crew, and locations all arrived on schedule."</div>
+            <div class="testi-who"><b>Field Producer</b><span>Commercial agency, Germany</span></div>
+          </div>
+          <div class="testi-card" aria-hidden="true">
+            <div class="testi-quote">"What stood out was the honesty about budget early on. No scope creep, no surprises — just a clear plan we could shoot to."</div>
+            <div class="testi-who"><b>Executive Producer</b><span>Broadcast news, USA</span></div>
+          </div>
+          <div class="testi-card" aria-hidden="true">
+            <div class="testi-quote">"They found us contributors in villages we'd never have reached on our own, and had every permit ready before we touched down."</div>
+            <div class="testi-who"><b>Director</b><span>Independent film, Canada</span></div>
+          </div>
+          <div class="testi-card" aria-hidden="true">
+            <div class="testi-quote">"Fast, honest communication from the first email. Exactly what you want when you're producing remotely."</div>
+            <div class="testi-who"><b>Line Producer</b><span>Streaming series, Netherlands</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="contact">
+    <div class="wrap cta-flex">
+      <h2>Tell us the story.<br>We'll handle the ground.</h2>
+      <div class="cta-actions">
+        <a class="cta-email" href="mailto:hello@ugandafixer.com">hello@ugandafixer.com</a>
+        <a href="mailto:hello@ugandafixer.com" class="btn btn-primary">Start a production →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-top">
+        <div class="foot-logo">UGANDA FIXER</div>
+        <div class="foot-social">
+          <a href="https://wa.me/256000000000" target="_blank" rel="noopener" aria-label="WhatsApp" class="fill-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5zm0 1.8a7.7 7.7 0 0 1 6.5 11.8 7.7 7.7 0 0 1-11 2.9l-.3-.2-2.8.8.8-2.7-.2-.3A7.7 7.7 0 0 1 12 4.3zm-2.9 3.9c-.2 0-.5 0-.7.3-.2.3-.9 1-.9 2.3s.9 2.7 1 2.9c.1.2 1.8 2.9 4.5 4 2.2 1 2.7.8 3.2.7.5-.1 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3-.2-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.8-.7-1.3-1.6-1.4-1.9-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.2-.4.1-.2 0-.3 0-.5-.1-.1-.6-1.5-.9-2-.2-.5-.4-.4-.6-.4z"/></svg>
+          </a>
+          <a href="https://x.com/storytailorstv" target="_blank" rel="noopener" aria-label="X (Twitter)">
+            <svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" stroke-linecap="round"/></svg>
+          </a>
+          <a href="https://www.facebook.com/storytailors.tv" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M15 8.5h-2c-.6 0-1 .4-1 1V11h3l-.4 3H12v7h-3v-7H7v-3h2V9c0-2 1.3-3.5 3.5-3.5H15v3z" style="stroke-linejoin:round"/></svg>
+          </a>
+          <a href="https://www.instagram.com/storytailors.tv/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/storytailorstv" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><circle cx="8" cy="8.5" r="1" fill="currentColor" stroke="none"/><path d="M7 11v6M17 17v-3.5c0-1.4-.8-2.2-2-2.2s-2 .8-2 2.2V17M11 11v6"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@storytailorstv" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="4"/><path d="M10.5 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="mailto:hello@ugandafixer.com" aria-label="Email">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="foot-flex">
+        <div>Part of the Storytailors global production network · Kampala, Uganda</div>
+        <div class="foot-links">
+          <a href="#services">Services</a>
+          <a href="#work">Our work</a>
+          <a href="#network">Network</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIcon = document.getElementById('menuIcon');
+    const openPath = 'M3 6h18M3 12h18M3 18h18';
+    const closePath = 'M5 5l14 14M19 5L5 19';
+
+    function closeMenu(){
+      mobileMenu.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+      menuIcon.querySelector('path').setAttribute('d', openPath);
+    }
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      menuIcon.querySelector('path').setAttribute('d', isOpen ? closePath : openPath);
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+    window.addEventListener('resize', () => { if(window.innerWidth > 920) closeMenu(); });
+  </script>
+</body>
+</html>
